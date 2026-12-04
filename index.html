@@ -223,6 +223,37 @@ dialog[open]{animation:fxDialog .22s ease}
 *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
 }
 </style>
+<style id="fx2-style">
+/* ===== FX2: impacto de apresentacao (celular primeiro; so apresentacao) ===== */
+/* Hero: brilho de fundo na cor da marca e zoom lento continuo da foto, so pra frente */
+.hero{background-image:radial-gradient(640px 320px at 16% 24%,rgba(14,122,95,.13),transparent 70%);background-image:radial-gradient(640px 320px at 16% 24%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 70%)}
+.hero-img img{animation:fxZoom 20s ease-out .2s both}
+@keyframes fxZoom{from{transform:scale(1.01)}to{transform:scale(1.1)}}
+/* Feixe de luz mais presente varrendo a foto na abertura */
+.hero-img::after{background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.30) 50%,transparent 70%)}
+html.fx-ready .hero-img::after{animation-duration:1.6s;animation-delay:.55s}
+/* Foto do hero abrindo em cortina de cima pra baixo */
+#view-site .hero-img{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.21,1),box-shadow .35s ease,border-color .35s ease,clip-path .85s ease}
+html.fx-prep #view-site .hero-img:not(.fx-on){clip-path:inset(0 0 100% 0)}
+.hero-img.fx-on{clip-path:inset(0 0 0 0)}
+/* Titulos por palavra com mascara: o h1 nao usa mais o fade generico, quem revela sao as palavras */
+html.fx-prep #view-site .hero h1:not(.fx-on){opacity:1;transform:none}
+.fx-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.13em;margin-bottom:-.13em}
+.fx-wi{display:inline-block;transition:transform .55s cubic-bezier(.22,.61,.21,1)}
+html.fx-split .fx-wi{transform:translateY(115%)}
+html.fx-split .fx-on .fx-wi{transform:none}
+/* CTA principal: glow pulsante e brilho periodico (visivel tambem sem hover, no celular) */
+.btn-gold{animation:fxGlow 2.8s ease-in-out infinite}
+@keyframes fxGlow{0%,100%{box-shadow:0 0 0 0 rgba(14,122,95,0)}50%{box-shadow:0 0 20px 3px rgba(14,122,95,.35);box-shadow:0 0 20px 3px color-mix(in srgb,var(--gold) 38%,transparent)}}
+.btn-gold::after{animation:fxShineLoop 3.8s ease-in-out infinite}
+@keyframes fxShineLoop{0%{transform:translateX(-190%) skewX(-18deg)}20%{transform:translateX(310%) skewX(-18deg)}100%{transform:translateX(310%) skewX(-18deg)}}
+/* Cards: entrada com leve inclinacao 3D e fotos abrindo em cortina lateral */
+@keyframes fxCardIn{from{opacity:0;transform:perspective(900px) rotateX(7deg) translateY(16px)}to{opacity:1;transform:none}}
+#cars .card .ph{animation:fxCurtain .8s cubic-bezier(.22,.61,.21,1) .05s backwards}
+@keyframes fxCurtain{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* Linha de progresso de leitura na cor da marca */
+.fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:80;pointer-events:none}
+</style>
 <script>try{document.documentElement.classList.add('fx-prep');setTimeout(function(){if(!window.__fxReady){document.documentElement.classList.remove('fx-prep');}},2600);}catch(e){}</script>
 </head>
 <body>
@@ -1366,8 +1397,8 @@ function toggleTheme(){var h=document.documentElement;var next=h.getAttribute('d
     /* Hero em cascata: ordem do DOM, passos curtos */
     var hero=Array.prototype.slice.call(document.querySelectorAll('.hero .kicker,.hero h1,.hero-grid p,.hero .cta-row,.hero-img,.hero .stat'));
     hero.forEach(function(el,i){
-      el.style.transitionDelay=(i*0.09)+'s';
-      setTimeout(function(){on(el);setTimeout(function(){el.style.transitionDelay='';},950);},60+i*40);
+      el.style.transitionDelay=(i*0.07)+'s';
+      setTimeout(function(){on(el);setTimeout(function(){el.style.transitionDelay='';},950);},40+i*30);
     });
     function sweep(){
       els.forEach(function(el){
@@ -1394,6 +1425,81 @@ function toggleTheme(){var h=document.documentElement;var next=h.getAttribute('d
  }catch(e){
   document.documentElement.classList.remove('fx-prep');
  }
+})();
+</script>
+<script>
+/* ===== FX2: titulos palavra por palavra, contadores e progresso de leitura ===== */
+(function(){
+ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* Titulos: cada palavra sobe de dentro da mascara quando o bloco e revelado.
+    O texto e o mesmo, so repartido em spans; trocar de idioma devolve o texto puro. */
+ try{
+  if(!reduced){
+   document.documentElement.classList.add('fx-split');
+   var titles=document.querySelectorAll('.hero h1,.sec-head h2,#financiamento .fin h2,#view-prop .wrap>h2');
+   titles.forEach(function(t){
+    var parts=t.textContent.split(/(\s+)/);
+    t.textContent='';
+    var wi=0;
+    parts.forEach(function(w){
+     if(!w)return;
+     if(/^\s+$/.test(w)){t.appendChild(document.createTextNode(' '));return;}
+     var outer=document.createElement('span');outer.className='fx-w';
+     var inner=document.createElement('span');inner.className='fx-wi';
+     inner.textContent=w;
+     inner.style.transitionDelay=(wi*0.055)+'s';wi++;
+     outer.appendChild(inner);t.appendChild(outer);
+    });
+   });
+   setTimeout(function(){document.documentElement.classList.remove('fx-split');},7000);
+  }
+ }catch(e){document.documentElement.classList.remove('fx-split');}
+ /* Contadores: sobem ate o valor que ja esta escrito e terminam nele, exato */
+ try{
+  if(!reduced&&('IntersectionObserver' in window)){
+   var cio=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){runCounter(en.target);cio.unobserve(en.target);}});
+   },{threshold:0});
+   document.querySelectorAll('.stat b,.rev .big').forEach(function(el){cio.observe(el);});
+   function runCounter(el){
+    var orig=el.textContent.trim();
+    var m=orig.match(/^([0-9]+(?:[.,][0-9]+)?)([\s\S]*)$/);
+    if(!m)return;
+    var target=parseFloat(m[1].replace(',','.'));
+    var dec=((m[1].split(/[.,]/)[1])||'').length;
+    var suffix=m[2]||'';
+    var startVal=target>=1000?target-14:0;
+    var dur=1150,t0=null;
+    function fmt(v){return (dec?v.toFixed(dec).replace('.',','):String(Math.round(v)))+suffix;}
+    function step(ts){
+     if(!t0)t0=ts;
+     var p=Math.min(1,(ts-t0)/dur);
+     var e=1-Math.pow(1-p,3);
+     el.textContent=fmt(startVal+(target-startVal)*e);
+     if(p<1)requestAnimationFrame(step);else el.textContent=orig;
+    }
+    requestAnimationFrame(step);
+   }
+  }
+ }catch(e){}
+ /* Linha de progresso de leitura */
+ try{
+  var bar=document.createElement('div');
+  bar.className='fx-progress';
+  bar.setAttribute('aria-hidden','true');
+  document.body.appendChild(bar);
+  var ticking=false;
+  function upd(){
+   ticking=false;
+   var h=document.documentElement;
+   var max=h.scrollHeight-window.innerHeight;
+   var p=max>0?window.scrollY/max:0;
+   bar.style.transform='scaleX('+Math.min(1,Math.max(0,p))+')';
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+ }catch(e){}
 })();
 </script>
 </body>
