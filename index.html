@@ -347,6 +347,108 @@ html.fx-split .fx-on .fx-wi{transform:none}
 }
 
 </style>
+<style id="u3-style">
+/* ===== ULTRA 3 MINAMI: polimento visual da pagina inteira (so apresentacao) =====
+   Escopo restrito a #view-site e #view-prop. #view-aios intocado.
+   Nenhum no de texto alterado; pseudo-elementos apenas com formas vazias. */
+:root{--u3-deep:#0b3d33;--u3-deep2:#0e5741;--u3-gold:#d9a94f;--u3-gold2:#e8c87e;--u3-ink-on-dark:#f2f8f4;--u3-mut-on-dark:rgba(235,245,238,.78)}
+/* ---------- fundo da pagina: respiro e profundidade ---------- */
+#view-site{background:linear-gradient(180deg,#f4f9f5 0%,var(--bg) 340px)}
+html[data-theme="dark"] #view-site{background:linear-gradient(180deg,#101613 0%,var(--bg) 340px)}
+/* ---------- HERO: painel editorial verde-profundo ---------- */
+#view-site .hero{margin-top:26px;padding:58px 52px 46px;border-radius:34px;background:radial-gradient(ellipse 70% 90% at 12% -10%,rgba(38,140,105,.55),rgba(38,140,105,0) 60%),radial-gradient(ellipse 55% 70% at 105% 110%,rgba(217,169,79,.20),rgba(217,169,79,0) 62%),linear-gradient(138deg,#0d4a3a 0%,var(--u3-deep) 58%,#07271f 100%);box-shadow:0 40px 80px rgba(7,39,31,.35),inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+#view-site .hero::before{inset:0;height:auto;border-radius:0;background:radial-gradient(ellipse 42% 34% at 88% 0%,rgba(232,200,126,.14),rgba(232,200,126,0) 70%);pointer-events:none}
+#view-site .hero::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(232,200,126,0),rgba(232,200,126,.55),rgba(232,200,126,0));pointer-events:none}
+#view-site .hero-grid{padding-bottom:0;align-items:center}
+#view-site .kicker{color:var(--u3-gold2)}
+#view-site .kicker::before{background:var(--u3-gold)}
+#view-site .hero h1{color:var(--u3-ink-on-dark);text-shadow:0 2px 30px rgba(0,0,0,.25)}
+#view-site .hero-grid p{color:var(--u3-mut-on-dark)}
+#view-site .hero .btn-gold{background:linear-gradient(135deg,#12916c,#0a5c46);box-shadow:0 16px 34px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.14)}
+#view-site .hero .btn-ghost{background:rgba(255,255,255,.07);color:var(--u3-ink-on-dark);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px)}
+#view-site .hero .btn-ghost:hover{background:rgba(255,255,255,.14)}
+#view-site .hero-img{transform:none;border-radius:26px;background:#07271f;box-shadow:0 36px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14),0 0 0 10px rgba(255,255,255,.04)}
+#view-site .hero-img img{display:block;width:100%;height:100%;object-fit:cover}
+html.u3-ready #view-site .hero-img img{animation:u3kb 24s ease-in-out infinite alternate}
+@keyframes u3kb{from{transform:scale(1)}to{transform:scale(1.055)}}
+/* Faixa de prova integrada ao painel */
+#view-site .stats{margin:44px 0 0;width:100%;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+#view-site .stat b{color:#ffffff}
+#view-site .stat:first-child b{color:var(--u3-gold2)}
+#view-site .stat span{color:var(--u3-mut-on-dark)}
+/* ---------- secoes: titulos com filete dourado ---------- */
+#view-site .sec-head h2::after{background:linear-gradient(90deg,var(--u3-gold),rgba(217,169,79,0));width:72px}
+/* ---------- ESTOQUE: mosaico ritmado e cards com profundidade ---------- */
+#view-site .card{border:1px solid rgba(11,61,51,.10);background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 130%);box-shadow:0 14px 34px rgba(13,43,34,.10)}
+#view-site .card .bd{padding:20px 20px 22px;gap:10px}
+#view-site .card h3{font-size:19px;letter-spacing:-.01em}
+#view-site .card .price{font-size:29px;font-weight:800}
+#view-site .card .badge{background:var(--u3-deep);color:#ffe9b0;letter-spacing:.14em;font-size:10.5px;padding:6px 11px;box-shadow:0 8px 18px rgba(7,39,31,.35)}
+#view-site .card .feats span{background:rgba(14,122,95,.09);border:1px solid rgba(14,122,95,.14)}
+#view-site .card .btn-wa{background:linear-gradient(135deg,#12916c,#0a5c46);color:#fff;border:0;box-shadow:0 12px 24px rgba(10,92,70,.30)}
+#view-site .card .btn-wa:hover{box-shadow:0 16px 30px rgba(10,92,70,.38)}
+#view-site .card .btn-ghost{border:1px solid var(--line);background:var(--panel)}
+#view-site .card .btn-ghost:hover{background:var(--panel2)}
+@media(min-width:920px){
+ #view-site .grid{grid-auto-flow:dense}
+ #view-site .card:nth-child(1),#view-site .card:nth-child(3),#view-site .card:nth-child(5){grid-column:span 2}
+ #view-site .card:nth-child(1) .ph img,#view-site .card:nth-child(3) .ph img,#view-site .card:nth-child(5) .ph img{aspect-ratio:16/8.4}
+}
+/* ---------- FINANCIAMENTO: painel escuro com formulario em vidro ---------- */
+#view-site .fin{background:radial-gradient(ellipse 60% 80% at 0% 0%,rgba(38,140,105,.5),rgba(38,140,105,0) 60%),linear-gradient(140deg,#0d4a3a,#07271f);border:0;border-radius:30px;padding:42px;box-shadow:0 34px 64px rgba(7,39,31,.32);color:var(--u3-ink-on-dark)}
+#view-site .fin h2{color:#fff}
+#view-site .fin p{color:var(--u3-mut-on-dark) !important}
+#view-site .fin li{color:var(--u3-ink-on-dark)}
+#view-site .fin label{color:var(--u3-gold2)}
+#view-site .fin input,#view-site .fin select,#view-site .fin textarea{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);color:#fff;border-radius:12px}
+#view-site .fin select option{color:#14231c}
+#view-site .fin input:focus,#view-site .fin select:focus,#view-site .fin textarea:focus{border-color:var(--u3-gold);outline:none;box-shadow:0 0 0 3px rgba(217,169,79,.25)}
+#view-site .fin .btn-gold{background:linear-gradient(135deg,var(--u3-gold2),var(--u3-gold));color:#231a05;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+#view-site .fin .form-note{color:rgba(235,245,238,.82) !important}
+#view-site .fin .form-ok{background:rgba(255,255,255,.09);border-color:rgba(232,200,126,.5);color:#fff}
+/* ---------- SERVICOS ---------- */
+#view-site .svc{background:linear-gradient(180deg,var(--panel),var(--panel2) 140%);border:1px solid rgba(11,61,51,.09);box-shadow:0 14px 32px rgba(13,43,34,.09);padding:32px 26px 26px}
+#view-site .svc::before{left:26px;width:52px;height:5px;background:linear-gradient(90deg,var(--u3-gold),rgba(217,169,79,.15))}
+#view-site .svc h3{font-size:18.5px}
+/* ---------- AVALIACAO: cartao escuro de prova ---------- */
+#view-site .rev{background:radial-gradient(ellipse 55% 90% at 100% 0%,rgba(217,169,79,.16),rgba(217,169,79,0) 60%),linear-gradient(135deg,#0d4a3a,#07271f);border:0;border-radius:30px;padding:44px;box-shadow:0 30px 58px rgba(7,39,31,.30);color:var(--u3-ink-on-dark)}
+#view-site .rev .big{color:#fff}
+#view-site .rev p{color:var(--u3-mut-on-dark) !important}
+#view-site .rev .btn-ghost{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.30)}
+#view-site .rev .btn-ghost:hover{background:rgba(255,255,255,.15)}
+/* ---------- CONTATO ---------- */
+#view-site .contact .box{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2) 150%);border:1px solid rgba(11,61,51,.09);box-shadow:0 14px 32px rgba(13,43,34,.09);overflow:hidden;padding:30px 28px}
+#view-site .contact .box::before{content:"";position:absolute;top:0;left:28px;width:52px;height:5px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--u3-gold),rgba(217,169,79,.15))}
+#view-site .contact .btn-wa,#view-site a.btn-wa{background:linear-gradient(135deg,#12916c,#0a5c46);color:#fff;box-shadow:0 12px 24px rgba(10,92,70,.28)}
+/* ---------- RODAPE: faixa de fechamento ---------- */
+#view-site footer{background:linear-gradient(140deg,#0d4a3a,#07271f);border:0;border-radius:26px;padding:34px 36px 30px;color:rgba(235,245,238,.8);box-shadow:0 26px 50px rgba(7,39,31,.28)}
+#view-site footer .footer-brand{color:#fff}
+#view-site footer a{color:var(--u3-gold2)}
+#view-site footer .creator{color:rgba(235,245,238,.72)}
+#view-site footer .creator b{color:var(--u3-gold2);font-size:14px;letter-spacing:.02em}
+/* ---------- PROPOSTA ---------- */
+#view-prop h2{position:relative}
+#view-prop .wrap > h2::after{content:"";display:block;width:72px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--u3-gold),rgba(217,169,79,0));margin-top:16px}
+#view-prop .panel{background:linear-gradient(180deg,var(--panel),var(--panel2) 150%);border:1px solid rgba(11,61,51,.09);box-shadow:0 20px 44px rgba(13,43,34,.11)}
+#view-prop .price-box{background:radial-gradient(ellipse 60% 90% at 100% 0%,rgba(217,169,79,.16),rgba(217,169,79,0) 60%),linear-gradient(135deg,#0d4a3a,#07271f);border:0;border-radius:24px;color:var(--u3-ink-on-dark);box-shadow:0 26px 50px rgba(7,39,31,.30)}
+#view-prop .price-box h3{color:#fff}
+#view-prop .price-box p{color:var(--u3-mut-on-dark) !important}
+#view-prop footer .creator{opacity:.9}
+@media(max-width:760px){
+ #view-site .hero{margin-top:14px;padding:36px 22px 30px;border-radius:26px}
+ #view-site .kicker{font-size:11px;letter-spacing:.17em;gap:10px}
+ #view-site .kicker::before{width:28px}
+ #view-site .stats{margin-top:30px}
+ #view-site .fin{padding:28px 22px}
+ #view-site .rev{padding:30px 24px}
+ #view-site footer{padding:28px 24px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+ #view-site .card,#view-site .svc,#view-prop .steps .item{transition:none}
+ html.u3-ready #view-site .hero-img img{animation:none}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -1647,6 +1749,33 @@ setTimeout(function(){
    el.style.opacity='1'; el.style.transform='none';
   });
   document.querySelectorAll('#view-site .sec-head, #view-site .fin, #view-site .svc, #view-site .rev, #view-site .contact .box, #view-site .stat, #view-site .hero-img, #view-prop .panel, #view-prop .price-box').forEach(function(el){ el.classList.add('fx-on'); });
+ }catch(e){}
+},7000);
+</script>
+
+<script>
+/* ===== ULTRA 3 MINAMI: modulo isolado (respiro da foto do hero apos a carga) ===== */
+(function(){
+ try{
+  var start=function(){
+   try{
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('u3-ready');
+   }catch(e){}
+  };
+  if(document.readyState==='complete') start();
+  else window.addEventListener('load',start,{once:true});
+ }catch(e){}
+})();
+</script>
+<script>
+/* Rede de seguranca U3 (script separado): forca o estado final em ~7s */
+setTimeout(function(){
+ try{
+  document.querySelectorAll('#view-site .u2-pre, #view-prop .u2-pre, #view-site .fx-pre, #view-prop .fx-pre').forEach(function(el){
+   el.classList.remove('u2-pre','fx-pre'); el.classList.add('u2-in','fx-on');
+   el.style.opacity='1'; el.style.transform='none';
+  });
  }catch(e){}
 },7000);
 </script>
