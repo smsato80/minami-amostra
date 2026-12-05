@@ -255,28 +255,97 @@ html.fx-split .fx-on .fx-wi{transform:none}
 .fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:80;pointer-events:none}
 </style>
 <script>try{document.documentElement.classList.add('fx-prep');setTimeout(function(){if(!window.__fxReady){document.documentElement.classList.remove('fx-prep');}},2600);}catch(e){}</script>
-<style>
-/* ===== ULTRA MINAMI (camada de amostra, sem alteracao de conteudo) ===== */
-.ultra-grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
-.hero-img.ultra-mosaic{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:6px;background:var(--line);aspect-ratio:4/3}
-.hero-img.ultra-mosaic .mz-main{grid-row:span 2;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-.hero-img.ultra-mosaic .mz-tile{background-size:cover;background-position:center;min-height:0}
-#view-site .stats.ultra-faixa{position:relative;z-index:5;margin-top:-64px;margin-left:14px;margin-right:14px}
-#view-site .stats.ultra-faixa .stat{background:var(--panel);backdrop-filter:blur(8px);border-color:var(--gold);box-shadow:0 14px 34px rgba(13,43,34,.20)}
-@media(max-width:640px){#view-site .stats.ultra-faixa{margin-top:-40px;margin-left:4px;margin-right:4px}}
-.ultra-w{display:inline-block;overflow:hidden;vertical-align:bottom}
-.ultra-wi{display:inline-block;transform:translateY(110%);opacity:0;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s}
-.ultra-wi.ultra-in{transform:translateY(0);opacity:1}
-.ultra-rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.ultra-rv.ultra-in{opacity:1;transform:translateY(0)}
-@keyframes ultraPulse{0%{box-shadow:0 0 0 0 rgba(14,122,95,.45)}70%{box-shadow:0 0 0 14px rgba(14,122,95,0)}100%{box-shadow:0 0 0 0 rgba(14,122,95,0)}}
-.ultra-pulse{animation:ultraPulse 2.6s ease-out infinite}
-.ultra-magnet{transition:transform .35s cubic-bezier(.2,.9,.3,1.4);will-change:transform}
-@media(prefers-reduced-motion:reduce){
- .ultra-wi,.ultra-rv{transform:none!important;opacity:1!important;transition:none!important}
- .ultra-pulse{animation:none!important}
- .ultra-magnet{transition:none!important}
+<style id="u2-style">
+/* ===== ULTRA 2 MINAMI: redesign visual completo (Site + Proposta) =====
+   Assinatura: hero editorial verde-profundo, faixa de prova sobre a foto,
+   mosaico assimétrico no estoque, ritmo largo. Seletores restritos a
+   #view-site e #view-prop. A demo Conecta+ (#view-aios) não é tocada. */
+#view-site .wrap,#view-prop .wrap{max-width:1180px;padding:0 22px}
+/* ---------- HERO ---------- */
+#view-site .hero{position:relative;padding:72px 0 26px}
+#view-site .hero::before{content:"";position:absolute;inset:6px -14px auto;height:340px;border-radius:32px;background:radial-gradient(ellipse 62% 90% at 18% 0%,rgba(14,122,95,.16),rgba(14,122,95,0) 70%),radial-gradient(ellipse 46% 80% at 92% 12%,rgba(169,220,198,.20),rgba(169,220,198,0) 72%);pointer-events:none}
+#view-site .hero-grid{position:relative;grid-template-columns:1.04fr .96fr;gap:44px;padding-bottom:58px}
+#view-site .kicker{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.22em}
+#view-site .kicker::before{content:"";width:38px;height:2px;background:var(--gold);border-radius:2px;flex:none}
+#view-site .hero h1{font-size:clamp(40px,6.2vw,68px);line-height:1.02;letter-spacing:-.03em;margin:18px 0 20px;font-weight:800}
+#view-site .hero-grid p{font-size:18.5px;line-height:1.62;max-width:46ch}
+#view-site .cta-row{margin-top:30px;gap:14px}
+#view-site .btn{border-radius:999px;padding:15px 26px;font-size:15.5px;transition:transform .35s cubic-bezier(.2,.9,.3,1.35),box-shadow .35s ease,background .25s ease}
+#view-site .btn-gold{box-shadow:0 14px 30px rgba(14,122,95,.32)}
+#view-site .btn-gold:hover{box-shadow:0 20px 38px rgba(14,122,95,.38)}
+#view-site .btn-ghost{background:var(--panel)}
+#view-site .hero-img{border-radius:28px;border:0;box-shadow:0 34px 64px rgba(11,61,51,.28),0 0 0 1px rgba(11,61,51,.10);transform:rotate(.6deg)}
+#view-site .hero-img img{aspect-ratio:4/3.35}
+/* Faixa de Prova: numeros sobre a borda inferior da foto */
+#view-site .stats{position:relative;z-index:3;grid-template-columns:repeat(3,1fr);gap:0;margin:-46px auto 0;width:calc(100% - 56px);background:var(--topbar);border:0;border-radius:22px;padding:10px 8px;box-shadow:0 26px 48px rgba(11,61,51,.30);overflow:hidden}
+#view-site .stat{background:transparent;border:0;border-radius:0;box-shadow:none;padding:16px 22px}
+#view-site .stat + .stat{border-left:1px solid rgba(255,255,255,.16)}
+#view-site .stat b{font-size:34px;color:var(--mint);letter-spacing:-.02em}
+#view-site .stat span{color:rgba(255,255,255,.78);font-size:13.5px;line-height:1.45;display:block;margin-top:5px}
+/* ---------- SECOES: ritmo e escala ---------- */
+#view-site section{padding:78px 0 10px}
+#view-site .sec-head{max-width:720px}
+#view-site .sec-head h2,#view-prop h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:800}
+#view-site .sec-head h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--gold);margin-top:16px}
+#view-site .sec-head p{font-size:16.5px;line-height:1.65;margin-top:14px}
+/* ---------- ESTOQUE: mosaico ---------- */
+#view-site .tools{margin:28px 0 16px}
+#view-site .tools input{border-radius:999px;padding:14px 22px;font-size:15.5px}
+#view-site .chips{gap:9px}
+#view-site .chips button{border-radius:999px;padding:10px 18px;font-size:14.5px;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .25s ease,color .25s ease}
+#view-site .chips button:hover{transform:translateY(-2px)}
+#view-site .grid{gap:24px}
+#view-site .card{border-radius:24px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+#view-site .card:hover{transform:translateY(-7px);box-shadow:0 28px 52px rgba(13,43,34,.18)}
+#view-site .card .ph img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#view-site .card:hover .ph img{transform:scale(1.05)}
+#view-site .price-box{border-radius:16px}
+@media(min-width:920px){
+ #view-site .grid{grid-template-columns:repeat(3,1fr)}
+ #view-site .card:first-child{grid-column:span 2}
+ #view-site .card:first-child .ph img{aspect-ratio:16/8.2}
 }
+/* ---------- FINANCIAMENTO / SERVICOS / AVALIACAO / CONTATO ---------- */
+#view-site .fin{border-radius:28px;padding:36px;box-shadow:0 24px 50px rgba(13,43,34,.12),inset 0 0 0 1px var(--line)}
+#view-site .svc-grid{gap:20px}
+#view-site .svc{position:relative;border-radius:22px;padding:28px 24px 24px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+#view-site .svc::before{content:"";position:absolute;top:0;left:24px;width:44px;height:4px;border-radius:0 0 4px 4px;background:var(--gold)}
+#view-site .svc:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(13,43,34,.14)}
+#view-site .rev{border-radius:28px;padding:40px;font-size:19px;line-height:1.65}
+#view-site .rev .big{font-size:clamp(30px,4vw,42px);letter-spacing:-.02em}
+#view-site .contact{gap:20px}
+#view-site .contact .box{border-radius:22px;padding:28px}
+#view-site footer{margin-top:70px}
+/* ---------- PROPOSTA ---------- */
+#view-prop .wrap{padding-top:52px}
+#view-prop .prop-grid{gap:22px;margin-top:30px}
+#view-prop .panel{border-radius:24px;padding:32px;box-shadow:0 18px 40px rgba(13,43,34,.09)}
+#view-prop .feats li{padding:11px 0;font-size:16px;line-height:1.55}
+#view-prop .steps{gap:16px}
+#view-prop .steps .item{border-radius:20px;padding:24px;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+#view-prop .steps .item:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(13,43,34,.13)}
+#view-prop .btn{border-radius:999px;padding:14px 24px}
+/* ---------- REVEAL U2 (classe escondida so via JS) ---------- */
+#view-site .u2-pre,#view-prop .u2-pre{opacity:0;transform:translateY(24px)}
+#view-site .u2-in,#view-prop .u2-in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:760px){
+ #view-site .hero{padding:46px 0 18px}
+ #view-site .hero-grid{grid-template-columns:1fr;gap:26px}
+ #view-site .hero h1{font-size:clamp(34px,9.6vw,44px)}
+ #view-site .stats{width:100%;margin-top:-30px;padding:6px 2px}
+ #view-site .stat{padding:13px 12px}
+ #view-site .stat b{font-size:25px}
+ #view-site .stat span{font-size:12px}
+ #view-site section{padding:54px 0 8px}
+ #view-site .fin{padding:26px 20px}
+ #view-site .rev{padding:28px 22px}
+ #view-prop .panel{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+ #view-site *,#view-prop *{transition:none!important;animation:none!important}
+ #view-site .u2-pre,#view-prop .u2-pre{opacity:1!important;transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1525,91 +1594,61 @@ function toggleTheme(){var h=document.documentElement;var next=h.getAttribute('d
  }catch(e){}
 })();
 </script>
-
 <script>
-/* ULTRA MINAMI: modulos isolados, so nas telas Site e Proposta. A demo embutida (view-aios/iframe) nao e tocada. */
+/* ===== ULTRA 2 MINAMI: modulos isolados (reveal + botao ima) ===== */
 (function(){
- var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function finalState(){
-   document.querySelectorAll('.ultra-wi,.ultra-rv').forEach(function(el){el.classList.add('ultra-in');});
- }
+ var reduced=false;
+ try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ /* Modulo 1: reveal das secoes do Site e da Proposta */
  try{
-   var g=document.createElement('div'); g.className='ultra-grain'; g.setAttribute('aria-hidden','true');
-   document.body.appendChild(g);
+  var els=document.querySelectorAll('#view-site section, #view-site footer, #view-prop .panel, #view-prop .steps .item');
+  if(reduced||!('IntersectionObserver' in window)){window.__u2Ready=true;}
+  else{
+   els.forEach(function(el){el.classList.add('u2-pre');});
+   var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('u2-in');en.target.classList.remove('u2-pre');io.unobserve(en.target);}});
+   },{threshold:0});
+   els.forEach(function(el){io.observe(el);});
+   var fxSel='#view-site .sec-head, #view-site .fin, #view-site .svc, #view-site .rev, #view-site .contact .box, #view-site .stat, #view-site .hero-img, #view-prop .panel, #view-prop .price-box';
+   var sweep=function(){
+    els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight){el.classList.add('u2-in');el.classList.remove('u2-pre');}});
+    document.querySelectorAll(fxSel).forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight){el.classList.add('fx-on');}});
+   };
+   sweep();
+   window.addEventListener('load',sweep);
+   window.addEventListener('scroll',sweep,{passive:true});
+   setTimeout(sweep,1800); setTimeout(sweep,4000);
+  }
  }catch(e){}
+ /* Modulo 2: Botao Ima no CTA principal (so mouse fino) */
  try{
-   var heroImg=document.querySelector('#view-site .hero-img');
-   if(heroImg && !heroImg.classList.contains('ultra-mosaic')){
-     var main=heroImg.querySelector('img');
-     if(main){
-       main.classList.add('mz-main');
-       ['img/nbox.jpg','img/fit.jpg'].forEach(function(src){
-         var t=document.createElement('div'); t.className='mz-tile'; t.setAttribute('aria-hidden','true');
-         t.style.backgroundImage='url("'+src+'")'; heroImg.appendChild(t);
-       });
-       heroImg.classList.add('ultra-mosaic');
-     }
-   }
+  if(!reduced&&window.matchMedia('(pointer: fine)').matches){
+   document.querySelectorAll('#view-site .hero .btn-gold, #view-prop .btn-gold').forEach(function(btn){
+    var zone=btn.parentElement||btn;
+    zone.addEventListener('pointermove',function(ev){
+     var r=btn.getBoundingClientRect();
+     var dx=(ev.clientX-(r.left+r.width/2))*0.18, dy=(ev.clientY-(r.top+r.height/2))*0.28;
+     dx=Math.max(-10,Math.min(10,dx)); dy=Math.max(-7,Math.min(7,dy));
+     btn.style.transform='translate('+dx+'px,'+dy+'px)';
+    });
+    zone.addEventListener('pointerleave',function(){btn.style.transform='';});
+   });
+  }
  }catch(e){}
- try{
-   var st=document.querySelector('#view-site .stats');
-   if(st) st.classList.add('ultra-faixa');
- }catch(e){}
- try{
-   var h1=document.querySelector('#view-site .hero h1');
-   if(h1 && !h1.dataset.ultraSplit){
-     h1.dataset.ultraSplit='1';
-     var words=h1.textContent.trim().split(/\s+/);
-     h1.setAttribute('aria-label', h1.textContent.trim());
-     h1.textContent='';
-     words.forEach(function(w,i){
-       var wrap=document.createElement('span'); wrap.className='ultra-w'; wrap.setAttribute('aria-hidden','true');
-       var inn=document.createElement('span'); inn.className='ultra-wi'; inn.textContent=w;
-       inn.style.transitionDelay=(i*70)+'ms';
-       wrap.appendChild(inn); h1.appendChild(wrap);
-       if(i<words.length-1) h1.appendChild(document.createTextNode(' '));
-     });
-     if(RM){ finalState(); }
-     else{ requestAnimationFrame(function(){requestAnimationFrame(function(){
-       h1.querySelectorAll('.ultra-wi').forEach(function(el){el.classList.add('ultra-in');});
-     });}); }
-   }
- }catch(e){}
- try{
-   var targets=document.querySelectorAll('#view-site section, #view-site .card, #view-prop .panel, #view-prop section');
-   targets.forEach(function(el){ el.classList.add('ultra-rv'); });
-   if(RM || !('IntersectionObserver' in window)){ finalState(); }
-   else{
-     var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('ultra-in'); io.unobserve(en.target);} }); },{threshold:0});
-     targets.forEach(function(el){ io.observe(el); });
-     var sweep=function(){ targets.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<window.innerHeight && r.bottom>0) el.classList.add('ultra-in'); }); };
-     sweep(); window.addEventListener('load',sweep);
-     setTimeout(sweep,1800); setTimeout(finalState,4000);
-   }
- }catch(e){ finalState(); }
- try{
-   var cta=document.querySelector('#view-site .hero .btn-gold');
-   if(cta){
-     cta.classList.add('ultra-magnet');
-     if(!RM) cta.classList.add('ultra-pulse');
-     if(!RM && window.matchMedia('(hover:hover)').matches){
-       var zone=cta.parentElement;
-       zone.addEventListener('mousemove',function(ev){
-         var r=cta.getBoundingClientRect();
-         var dx=(ev.clientX-(r.left+r.width/2))*0.22, dy=(ev.clientY-(r.top+r.height/2))*0.32;
-         dx=Math.max(-10,Math.min(10,dx)); dy=Math.max(-8,Math.min(8,dy));
-         cta.style.transform='translate('+dx+'px,'+dy+'px)';
-       });
-       zone.addEventListener('mouseleave',function(){ cta.style.transform=''; });
-     }
-   }
- }catch(e){}
+ window.__u2Ready=true;
 })();
 </script>
-
 <script>
-/* Rede de seguranca externa ULTRA: forca o estado final se qualquer modulo falhar */
-setTimeout(function(){try{document.querySelectorAll('.ultra-wi,.ultra-rv').forEach(function(el){el.classList.add('ultra-in');el.style.opacity='1';el.style.transform='none';});}catch(e){}},7000);
+/* Rede de seguranca U2 (script separado): forca o estado final em ~7s */
+setTimeout(function(){
+ try{
+  document.querySelectorAll('#view-site .u2-pre, #view-prop .u2-pre').forEach(function(el){
+   el.classList.remove('u2-pre'); el.classList.add('u2-in');
+   el.style.opacity='1'; el.style.transform='none';
+  });
+  document.querySelectorAll('#view-site .sec-head, #view-site .fin, #view-site .svc, #view-site .rev, #view-site .contact .box, #view-site .stat, #view-site .hero-img, #view-prop .panel, #view-prop .price-box').forEach(function(el){ el.classList.add('fx-on'); });
+ }catch(e){}
+},7000);
 </script>
 
 </body>
