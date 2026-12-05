@@ -255,6 +255,29 @@ html.fx-split .fx-on .fx-wi{transform:none}
 .fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:80;pointer-events:none}
 </style>
 <script>try{document.documentElement.classList.add('fx-prep');setTimeout(function(){if(!window.__fxReady){document.documentElement.classList.remove('fx-prep');}},2600);}catch(e){}</script>
+<style>
+/* ===== ULTRA MINAMI (camada de amostra, sem alteracao de conteudo) ===== */
+.ultra-grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+.hero-img.ultra-mosaic{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:6px;background:var(--line);aspect-ratio:4/3}
+.hero-img.ultra-mosaic .mz-main{grid-row:span 2;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.hero-img.ultra-mosaic .mz-tile{background-size:cover;background-position:center;min-height:0}
+#view-site .stats.ultra-faixa{position:relative;z-index:5;margin-top:-64px;margin-left:14px;margin-right:14px}
+#view-site .stats.ultra-faixa .stat{background:var(--panel);backdrop-filter:blur(8px);border-color:var(--gold);box-shadow:0 14px 34px rgba(13,43,34,.20)}
+@media(max-width:640px){#view-site .stats.ultra-faixa{margin-top:-40px;margin-left:4px;margin-right:4px}}
+.ultra-w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.ultra-wi{display:inline-block;transform:translateY(110%);opacity:0;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s}
+.ultra-wi.ultra-in{transform:translateY(0);opacity:1}
+.ultra-rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.ultra-rv.ultra-in{opacity:1;transform:translateY(0)}
+@keyframes ultraPulse{0%{box-shadow:0 0 0 0 rgba(14,122,95,.45)}70%{box-shadow:0 0 0 14px rgba(14,122,95,0)}100%{box-shadow:0 0 0 0 rgba(14,122,95,0)}}
+.ultra-pulse{animation:ultraPulse 2.6s ease-out infinite}
+.ultra-magnet{transition:transform .35s cubic-bezier(.2,.9,.3,1.4);will-change:transform}
+@media(prefers-reduced-motion:reduce){
+ .ultra-wi,.ultra-rv{transform:none!important;opacity:1!important;transition:none!important}
+ .ultra-pulse{animation:none!important}
+ .ultra-magnet{transition:none!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -1502,5 +1525,92 @@ function toggleTheme(){var h=document.documentElement;var next=h.getAttribute('d
  }catch(e){}
 })();
 </script>
+
+<script>
+/* ULTRA MINAMI: modulos isolados, so nas telas Site e Proposta. A demo embutida (view-aios/iframe) nao e tocada. */
+(function(){
+ var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function finalState(){
+   document.querySelectorAll('.ultra-wi,.ultra-rv').forEach(function(el){el.classList.add('ultra-in');});
+ }
+ try{
+   var g=document.createElement('div'); g.className='ultra-grain'; g.setAttribute('aria-hidden','true');
+   document.body.appendChild(g);
+ }catch(e){}
+ try{
+   var heroImg=document.querySelector('#view-site .hero-img');
+   if(heroImg && !heroImg.classList.contains('ultra-mosaic')){
+     var main=heroImg.querySelector('img');
+     if(main){
+       main.classList.add('mz-main');
+       ['img/nbox.jpg','img/fit.jpg'].forEach(function(src){
+         var t=document.createElement('div'); t.className='mz-tile'; t.setAttribute('aria-hidden','true');
+         t.style.backgroundImage='url("'+src+'")'; heroImg.appendChild(t);
+       });
+       heroImg.classList.add('ultra-mosaic');
+     }
+   }
+ }catch(e){}
+ try{
+   var st=document.querySelector('#view-site .stats');
+   if(st) st.classList.add('ultra-faixa');
+ }catch(e){}
+ try{
+   var h1=document.querySelector('#view-site .hero h1');
+   if(h1 && !h1.dataset.ultraSplit){
+     h1.dataset.ultraSplit='1';
+     var words=h1.textContent.trim().split(/\s+/);
+     h1.setAttribute('aria-label', h1.textContent.trim());
+     h1.textContent='';
+     words.forEach(function(w,i){
+       var wrap=document.createElement('span'); wrap.className='ultra-w'; wrap.setAttribute('aria-hidden','true');
+       var inn=document.createElement('span'); inn.className='ultra-wi'; inn.textContent=w;
+       inn.style.transitionDelay=(i*70)+'ms';
+       wrap.appendChild(inn); h1.appendChild(wrap);
+       if(i<words.length-1) h1.appendChild(document.createTextNode(' '));
+     });
+     if(RM){ finalState(); }
+     else{ requestAnimationFrame(function(){requestAnimationFrame(function(){
+       h1.querySelectorAll('.ultra-wi').forEach(function(el){el.classList.add('ultra-in');});
+     });}); }
+   }
+ }catch(e){}
+ try{
+   var targets=document.querySelectorAll('#view-site section, #view-site .card, #view-prop .panel, #view-prop section');
+   targets.forEach(function(el){ el.classList.add('ultra-rv'); });
+   if(RM || !('IntersectionObserver' in window)){ finalState(); }
+   else{
+     var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('ultra-in'); io.unobserve(en.target);} }); },{threshold:0});
+     targets.forEach(function(el){ io.observe(el); });
+     var sweep=function(){ targets.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<window.innerHeight && r.bottom>0) el.classList.add('ultra-in'); }); };
+     sweep(); window.addEventListener('load',sweep);
+     setTimeout(sweep,1800); setTimeout(finalState,4000);
+   }
+ }catch(e){ finalState(); }
+ try{
+   var cta=document.querySelector('#view-site .hero .btn-gold');
+   if(cta){
+     cta.classList.add('ultra-magnet');
+     if(!RM) cta.classList.add('ultra-pulse');
+     if(!RM && window.matchMedia('(hover:hover)').matches){
+       var zone=cta.parentElement;
+       zone.addEventListener('mousemove',function(ev){
+         var r=cta.getBoundingClientRect();
+         var dx=(ev.clientX-(r.left+r.width/2))*0.22, dy=(ev.clientY-(r.top+r.height/2))*0.32;
+         dx=Math.max(-10,Math.min(10,dx)); dy=Math.max(-8,Math.min(8,dy));
+         cta.style.transform='translate('+dx+'px,'+dy+'px)';
+       });
+       zone.addEventListener('mouseleave',function(){ cta.style.transform=''; });
+     }
+   }
+ }catch(e){}
+})();
+</script>
+
+<script>
+/* Rede de seguranca externa ULTRA: forca o estado final se qualquer modulo falhar */
+setTimeout(function(){try{document.querySelectorAll('.ultra-wi,.ultra-rv').forEach(function(el){el.classList.add('ultra-in');el.style.opacity='1';el.style.transform='none';});}catch(e){}},7000);
+</script>
+
 </body>
 </html>
